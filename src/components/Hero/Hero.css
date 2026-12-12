@@ -93,6 +93,7 @@
   object-fit: cover;
   border-radius: 6px;
   background: var(--line);
+  filter: sepia(0.45) saturate(1.15) brightness(1.02); /* warm tone to match the paper palette */
   animation: unveil 1.4s var(--ease) 0.2s both;
 }
 
