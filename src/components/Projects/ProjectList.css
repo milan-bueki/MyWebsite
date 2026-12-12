@@ -1,0 +1,121 @@
+.work-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  isolation: isolate;
+  border-top: 1px solid var(--line-strong);
+}
+
+.work-list > li {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.work-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 28px;
+  grid-template-areas:
+    "num main arrow"
+    ". tags tags";
+  gap: 16px 16px;
+  padding: 28px 0;
+  text-decoration: none;
+}
+
+@media (min-width: 900px) {
+  .work-row {
+    grid-template-columns: 72px minmax(0, 6fr) minmax(0, 4fr) 40px;
+    grid-template-areas: "num main tags arrow";
+    gap: 32px;
+    padding: 40px 0;
+    align-items: start;
+  }
+}
+
+/* Soft highlight sweeping in from the left on hover. */
+.work-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * min(var(--gutter), 24px));
+  z-index: -1;
+  background: var(--surface);
+  border-radius: 8px;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+
+.work-row:hover::before {
+  opacity: 1;
+}
+
+.work-num {
+  grid-area: num;
+  padding-top: 0.6em;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.work-main {
+  grid-area: main;
+}
+
+.work-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  transition: color 0.25s;
+}
+
+.work-row:hover .work-title {
+  color: var(--accent);
+}
+
+.work-badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.work-desc {
+  margin: 12px 0 0;
+  max-width: 54ch;
+  color: var(--ink-2);
+}
+
+.work-tags {
+  grid-area: tags;
+}
+
+@media (min-width: 900px) {
+  .work-tags {
+    padding-top: 0.6em;
+  }
+}
+
+.work-arrow {
+  grid-area: arrow;
+  justify-self: end;
+  padding-top: 0.15em;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--muted);
+  transition: transform 0.35s var(--ease), color 0.25s;
+}
+
+.work-row:hover .work-arrow {
+  transform: translateX(6px);
+  color: var(--accent);
+}

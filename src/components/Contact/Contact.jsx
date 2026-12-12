@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useForm, ValidationError } from "@formspree/react";
+import { EMAIL, PROFILES } from "../profiles";
 import "./Contact.css";
 
 const FORMSPREE_FORM_ID = "xkgbjbko"; // public by design, it is part of the form's endpoint URL
@@ -17,38 +18,73 @@ export default function Contact() {
   }, [state.succeeded, reset]);
 
   return (
-    <section className="contact-section" id="contact">
-      <h2 className="contact-heading">Contact Form</h2>
+    <section className="contact" id="contact" aria-labelledby="contact-title">
+      <div className="wrap contact-grid">
+        <div className="contact-intro" data-reveal>
+          <p className="eyebrow">
+            <span className="eyebrow-index">03</span>Contact
+          </p>
+          <h2 id="contact-title" className="contact-title">
+            Let’s get <span className="serif">in touch.</span>
+          </h2>
+          <p className="contact-text">
+            Send me a message using the form or write to me directly.
+          </p>
 
-      {state.succeeded ? (
-        <p className="contact-success">
-          Message sent successfully.
-        </p>
-      ) : (
-        <form onSubmit={handleSubmit} className="contact-form">
-          <label htmlFor="name" className="contact-label">
-            Name:
-            <input id="name" type="text" name="name" className="contact-input" required />
-          </label>
-          <ValidationError prefix="Name" field="name" errors={state.errors} />
+          <a href={`mailto:${EMAIL}`} className="contact-mail">
+            {EMAIL}
+          </a>
 
-          <label htmlFor="email" className="contact-label">
-            Email:
-            <input id="email" type="email" name="email" className="contact-input" required />
-          </label>
-          <ValidationError prefix="Email" field="email" errors={state.errors} />
+          <ul className="contact-profiles">
+            {PROFILES.map((profile) => (
+              <li key={profile.label}>
+                <a href={profile.href} target="_blank" rel="noopener noreferrer">
+                  <profile.Icon aria-hidden="true" />
+                  <span>{profile.label}</span>
+                  <span className="contact-handle">{profile.handle}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-          <label htmlFor="message" className="contact-label">
-            Message:
-            <textarea id="message" name="message" rows="5" className="contact-textarea" required />
-          </label>
-          <ValidationError prefix="Message" field="message" errors={state.errors} />
+        <div className="contact-panel" data-reveal style={{ "--i": 1 }}>
+          {state.succeeded ? (
+            <p className="contact-success" role="status">
+              <span className="contact-check" aria-hidden="true">✓</span>
+              Message sent successfully. Thank you!
+            </p>
+          ) : (
+            <form onSubmit={handleSubmit} className="contact-form">
+              <div className="field">
+                <label htmlFor="name">Name</label>
+                <input id="name" type="text" name="name" autoComplete="name" required maxLength={200} />
+                <ValidationError prefix="Name" field="name" errors={state.errors} className="field-error" />
+              </div>
 
-          <button type="submit" disabled={state.submitting} className="contact-button">
-            Send
-          </button>
-        </form>
-      )}
+              <div className="field">
+                <label htmlFor="email">Email</label>
+                <input id="email" type="email" name="email" autoComplete="email" required maxLength={320} />
+                <ValidationError prefix="Email" field="email" errors={state.errors} className="field-error" />
+              </div>
+
+              <div className="field">
+                <label htmlFor="message">Message</label>
+                <textarea id="message" name="message" rows="5" required maxLength={5000} />
+                <ValidationError prefix="Message" field="message" errors={state.errors} className="field-error" />
+              </div>
+
+              <ValidationError errors={state.errors} className="field-error" role="alert" />
+
+              <button type="submit" disabled={state.submitting} className="btn contact-submit">
+                {state.submitting ? "Sending…" : "Send message"}
+                <span className="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
     </section>
   );
 }

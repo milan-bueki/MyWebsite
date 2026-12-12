@@ -20,20 +20,35 @@ npm run preview    # serve dist/ on http://localhost:4173 (with SPA fallback)
 ```
 src/
   main.jsx, App.jsx, index.css   entry point, routes, global base styles
+  styles/site.css                design system: tokens, fonts, buttons, motion
+  assets/                        portrait (WebP) + self-hosted fonts (OFL)
+  components/Layout/             header + main + footer for all regular pages
   components/<Name>/             one folder per component (JSX + CSS)
-public/                          copied 1:1 into dist/ (images, Tagebuch.html)
+  components/profiles.js         e-mail + profile links (header, contact, footer)
+  components/Projects/projectData.js  project list (home + /projects)
+public/                          copied 1:1 into dist/ (favicon, diary images, Tagebuch.html)
 deploy/nginx.conf                NGINX site config for the Raspberry Pi
 private/                         git-ignored, never published (CV)
 ```
 
 All component CSS is global (plain CSS, no modules), so class names are
-prefixed per component (`header-`, `quiz-`, `diary-`, ...).
+prefixed per component (`nav-`, `work-`, `case-`, `diary-`, ...).
+
+### Design
+
+Every regular page is wrapped in `<Layout>` (`.site`). Colours, fonts and
+spacing are CSS custom properties on `.site` in `src/styles/site.css`, with a
+dark variant via `prefers-color-scheme`. Fonts (Geist, Geist Mono, Instrument
+Serif) are self-hosted, so the site makes no requests to Google. Animations
+are CSS only (`.rise` on load, `[data-reveal]` on scroll) and are switched off
+for `prefers-reduced-motion`. Do not add element selectors outside `.site`:
+the birthday page shares the global stylesheet.
 
 ## Routes
 
 | Path                     | Page                                           |
 | ------------------------ | ---------------------------------------------- |
-| `/`                      | Home (hero, latest project, projects, contact) |
+| `/`                      | Home (hero, focus areas, projects, contact)    |
 | `/projects`              | Project overview                               |
 | `/projects/portfolio`    | Project: this website                          |
 | `/projects/quiz`         | Project: cryptic quiz                          |
@@ -61,6 +76,9 @@ location / {
 `/happy-birthday-KayKay` (`src/components/Birthday/`) is not linked anywhere
 and marked `noindex, nofollow`. It uses only local SVG/CSS/JS: no web fonts,
 CDNs or external requests, so it works from China. Keep it that way.
+
+It is rendered outside `<Layout>`, in the old page wrapper, so the redesign
+does not touch it.
 
 External connections elsewhere: `/diary` loads Google Fonts, `/wetter` embeds
 an external page, the contact form posts to Formspree.

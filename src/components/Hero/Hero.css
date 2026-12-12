@@ -1,108 +1,141 @@
-#hero {
-  position: relative;
-  height: 100vh;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
+.hero {
+  padding: clamp(48px, 8vw, 104px) 0 clamp(56px, 7vw, 88px);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+}
+
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(48px, 6vw, 96px);
+    align-items: end;
+  }
+}
+
+.hero-eyebrow {
+  display: inline-flex;
   align-items: center;
+  gap: 10px;
+  color: var(--ink-2);
 }
 
-.hero-bg-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
+.hero-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
-.hero-inner {
-  position: relative;
-  z-index: 10;
+.hero-title {
+  margin: 28px 0 0;
+  font-size: clamp(3.4rem, 10.5vw, 8.6rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  margin-left: -0.05em;
+}
+
+.hero-statement {
+  margin: clamp(24px, 3vw, 36px) 0 0;
+  max-width: 24ch;
+  font-size: clamp(1.45rem, 2.6vw, 2.15rem);
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
+.hero-statement .serif {
+  font-size: 1.12em;
+  color: var(--ink);
+}
+
+.hero-lead {
+  margin: 20px 0 0;
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.hero-actions {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  padding: 20px;
-  max-width: 600px;
-  width: 100%;
-  color: white;
-  margin-top: 140px;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
 }
 
-.hero-small-text {
-  font-size: 18px;
-  opacity: 0.7;
-  margin: 0;
-  text-shadow: 0 0 5px rgba(0, 0, 0, 0.7);
-}
-
-.hero-main-heading {
-  font-size: 48px;
-  color: #4682B4;
-  font-weight: bold;
-  margin: 10px 0 20px 0;
-  text-shadow: 0 0 5px rgba(0, 0, 0, 0.7);
-}
-
-/* === Marquee-Bereich === */
-.hero-marquee-container {
+/* Portrait: thin offset frame + a slow clip reveal on load. */
+.hero-figure {
   position: relative;
-  width: 100%;
-  overflow: hidden;
-  height: 1.5em;
-  font-size: 18px;
-  text-shadow: 0 0 5px rgba(0, 0, 0, 0.7);
+  isolation: isolate;
+  margin: 0 14px 14px 0;
 }
 
-.hero-marquee-label {
+.hero-figure::before {
+  content: "";
   position: absolute;
-  left: 0;
-  z-index: 2;
-  font-weight: bold;
-  color: #bb86fc;
+  inset: 14px -14px -14px 14px;
+  z-index: -1;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
 }
 
-.hero-marquee-track {
-  margin-left: 155px;
-  overflow: hidden;
-  white-space: nowrap;
+.hero-figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--line);
+  animation: unveil 1.4s var(--ease) 0.2s both;
 }
 
-.hero-marquee-text {
-  display: inline-block;
-  padding-left: 100%;
-  animation: marquee 15s linear infinite;
-}
-
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
+@keyframes unveil {
+  from {
+    clip-path: inset(100% 0 0 0);
   }
-  100% {
-    transform: translateX(-100%);
+  to {
+    clip-path: inset(0);
   }
 }
 
-@media (max-width: 768px) {
-  .hero-inner {
-    align-items: center;
-    text-align: center;
-    padding: 20px;
+@media (max-width: 899px) {
+  .hero-figure {
+    order: -1;
+    width: min(62%, 300px);
   }
+}
 
-  .hero-main-heading {
-    font-size: 32px;
-    line-height: 1.2;
-  }
+.hero-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 32px;
+  margin: clamp(56px, 7vw, 96px) 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
 
-  .hero-marquee-track {
-    margin-left: 152px;
+@media (min-width: 900px) {
+  .hero-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
 
-  .hero-marquee-text {
-    font-size: 14px;
-    padding-left: 100%;
-    animation: marquee 10s linear infinite;
-  }
+.hero-facts dt {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero-facts dd {
+  margin: 6px 0 0;
+  font-weight: 500;
 }

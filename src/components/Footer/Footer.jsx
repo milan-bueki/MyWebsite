@@ -1,35 +1,57 @@
-import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import { Link } from "react-router-dom";
+import { EMAIL, PROFILES } from "../profiles";
 import "./Footer.css";
 
 export default function Footer() {
   return (
     <footer className="footer">
-      <div className="footer-links">
-        <a href="mailto:milanbueki@gmx.de" className="footer-link" target="_blank" rel="noopener noreferrer">
-          <FaEnvelope /> E-Mail
-        </a>
-        <a href="https://github.com/milan-bueki" className="footer-link" target="_blank" rel="noopener noreferrer">
-          <FaGithub /> milan-bueki
-        </a>
-        <a href="https://www.linkedin.com/in/milan-b%C3%BCki-54575a201/" className="footer-link" target="_blank" rel="noopener noreferrer">
-          <FaLinkedin /> Milan Büki
-        </a>
+      <div className="wrap footer-grid">
+        <div className="footer-brand">
+          <Link to="/" className="footer-name">
+            Milan Büki
+          </Link>
+          <p className="footer-role">Cyber Security Student</p>
+        </div>
+
+        <nav className="footer-col" aria-label="Footer">
+          <h2 className="footer-label">Links</h2>
+          <ul>
+            <li>
+              <a href={`mailto:${EMAIL}`} className="text-link">E-Mail</a>
+            </li>
+            {PROFILES.map(({ label, href }) => (
+              <li key={label}>
+                <a href={href} className="text-link" target="_blank" rel="noopener noreferrer">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="footer-col">
+          <h2 className="footer-label">Impressum</h2>
+          <address>
+            Milan Büki
+            <br />
+            51491 Overath
+            <br />
+            Deutschland
+            <br />
+            E-Mail:{" "}
+            <a href={`mailto:${EMAIL}`} className="text-link">
+              {EMAIL}
+            </a>
+          </address>
+        </div>
       </div>
 
-      <div className="footer-legal">
-        <p><strong>Impressum:</strong></p>
-        <p>
-          Milan Büki<br />
-          51491 Overath<br />
-          Deutschland<br />
-          <a href="mailto:milanbueki@gmx.de" style={{ color: "#fff", textDecoration: "none" }}>
-          E-Mail: milanbueki@gmx.de
-          </a>
-
-        </p>
+      <div className="wrap">
+        <div className="footer-bottom">
+          <p>© {new Date().getFullYear()} Milan Büki</p>
+          <p>Self-hosted on a Raspberry Pi</p>
+        </div>
       </div>
-
-      <p className="footer-copy">© {new Date().getFullYear()} Milan Büki</p>
     </footer>
   );
 }

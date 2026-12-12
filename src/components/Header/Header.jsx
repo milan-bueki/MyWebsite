@@ -1,51 +1,36 @@
-import { Link } from "react-router-dom";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { Link, NavLink } from "react-router-dom";
+import { PROFILES } from "../profiles";
 import "./Header.css";
 
 export default function Header() {
   return (
-    <header className="header">
-      <div className="header-inner">
-        {/* Klickbarer Name → führt zur Startseite */}
-        <Link to="/" className="header-name">
+    <header className="nav">
+      <div className="wrap nav-inner">
+        <Link to="/" className="nav-brand">
           Milan Büki
+          <span className="nav-brand-role" aria-hidden="true">
+            / cyber security
+          </span>
         </Link>
 
-        <nav className="header-links" aria-label="Hauptnavigation">
-          <Link to="/wetter" className="header-button">
-            Wetter
+        <nav className="nav-links" aria-label="Main">
+          <NavLink to="/projects" className="nav-link">
+            Projects
+          </NavLink>
+          <NavLink to="/wetter" className="nav-link">
+            Weather
+          </NavLink>
+          <Link to="/#contact" className="nav-link">
+            Contact
           </Link>
 
-          <a
-            href="https://github.com/milan-bueki"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-          >
-            <FaGithub />
-          </a>
+          <span className="nav-divider" aria-hidden="true" />
 
-          <a
-            href="https://www.linkedin.com/in/milan-b%C3%BCki-54575a201/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-          >
-            <FaLinkedin />
-          </a>
-
-          <a
-            href="https://tryhackme.com/p/milanb"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="TryHackMe"
-          >
-            <img
-              src="/tryhackme.png"
-              alt="TryHackMe"
-              className="header-icon-img"
-            />
-          </a>
+          {PROFILES.map((profile) => (
+            <a key={profile.label} href={profile.href} className="nav-icon" target="_blank" rel="noopener noreferrer" aria-label={profile.label}>
+              <profile.Icon aria-hidden="true" />
+            </a>
+          ))}
         </nav>
       </div>
     </header>

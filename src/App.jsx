@@ -1,13 +1,12 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
-import Header from "./components/Header/Header";
+import Layout from "./components/Layout/Layout";
 import Hero from "./components/Hero/Hero";
-import LatestProject from "./components/LatestProject/LatestProject";
+import Focus from "./components/Focus/Focus";
 import Projects from "./components/Projects/Projects";
 import ProjectPages from "./components/Projects/ProjectPages/ProjectPages";
 import Contact from "./components/Contact/Contact";
-import Footer from "./components/Footer/Footer";
 import PortfolioProject from "./components/Projects/ProjectDetails/PortfolioProject/PortfolioProject";
 import Quiz from "./components/Projects/ProjectDetails/Quiz/Quiz";
 import QMunicateWebsite from "./components/Projects/ProjectDetails/QMunicateWebsite/QMunicateWebsite";
@@ -17,7 +16,8 @@ import Birthday from "./components/Birthday/Birthday";
 // Separate chunk: keeps KaTeX (JS, CSS, fonts) out of the bundle every other page loads.
 const DiaryPage = lazy(() => import("./components/DiaryPage/DiaryPage"));
 
-const pageStyle = {
+// Previous global wrapper, kept so the birthday page renders exactly as before.
+const legacyPageStyle = {
   fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
   maxWidth: "100vw",
   margin: 0,
@@ -29,49 +29,50 @@ const pageStyle = {
   overflowX: "hidden",
 };
 
-const withHeaderAndFooter = (content) => (
-  <>
-    <Header />
-    {content}
-    <Footer />
-  </>
-);
+function Home() {
+  return (
+    <>
+      <title>Milan Büki · Cyber Security Student</title>
+      <Hero />
+      <Focus />
+      <Projects />
+      <Contact />
+    </>
+  );
+}
 
 function App() {
   return (
     <Router>
-      <div style={pageStyle}>
-        <Routes>
-          <Route
-            path="/"
-            element={withHeaderAndFooter(
-              <>
-                <Hero />
-                <LatestProject />
-                <Projects />
-                <Contact />
-              </>
-            )}
-          />
-          <Route path="/projects" element={withHeaderAndFooter(<ProjectPages />)} />
-          <Route
-            path="/diary"
-            element={
+      <Routes>
+        <Route path="/" element={<Layout><Home /></Layout>} />
+        <Route path="/projects" element={<Layout><ProjectPages /></Layout>} />
+        <Route path="/projects/portfolio" element={<Layout><PortfolioProject /></Layout>} />
+        <Route path="/projects/quiz" element={<Layout><Quiz /></Layout>} />
+        <Route path="/projects/qmunicate" element={<Layout><QMunicateWebsite /></Layout>} />
+        <Route path="/wetter" element={<Layout><Wetter /></Layout>} />
+        <Route
+          path="/diary"
+          element={
+            <Layout>
+              <title>Dietrichs Tagebuch</title>
               <Suspense fallback={null}>
                 <DiaryPage />
-                <Footer />
               </Suspense>
-            }
-          />
-          <Route path="/projects/portfolio" element={withHeaderAndFooter(<PortfolioProject />)} />
-          <Route path="/projects/quiz" element={withHeaderAndFooter(<Quiz />)} />
-          <Route path="/projects/qmunicate" element={withHeaderAndFooter(<QMunicateWebsite />)} />
-          <Route path="/wetter" element={withHeaderAndFooter(<Wetter />)} />
+            </Layout>
+          }
+        />
 
-          {/* Hidden page: reachable by URL only, not linked in the navigation */}
-          <Route path="/happy-birthday-KayKay" element={<Birthday />} />
-        </Routes>
-      </div>
+        {/* Hidden page: reachable by URL only, not linked in the navigation */}
+        <Route
+          path="/happy-birthday-KayKay"
+          element={
+            <div style={legacyPageStyle}>
+              <Birthday />
+            </div>
+          }
+        />
+      </Routes>
     </Router>
   );
 }
