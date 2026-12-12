@@ -79,15 +79,6 @@
   min-height: 230px;
 }
 
-.projects-carousel.two-items {
-  gap: 20px;
-  max-width: 900px;
-}
-
-.projects-carousel.two-items.mobile {
-  gap: 10px;
-}
-
 .project-card {
   position: relative;
   display: flex;
@@ -116,8 +107,7 @@
 }
 
 .project-card.left,
-.project-card.right,
-.project-card.side {
+.project-card.right {
   width: 280px;
   height: 280px;
   opacity: 0.45;
@@ -133,8 +123,7 @@
 }
 
 .project-card.mobile.left,
-.project-card.mobile.right,
-.project-card.mobile.side {
+.project-card.mobile.right {
   width: 125px;
   height: 125px;
   opacity: 0.22;
@@ -217,18 +206,13 @@
     min-height: 210px;
   }
 
-  .projects-carousel.two-items.mobile {
-    gap: 8px;
-  }
-
   .project-card.mobile.center {
     width: 175px;
     height: 175px;
   }
 
   .project-card.mobile.left,
-  .project-card.mobile.right,
-  .project-card.mobile.side {
+  .project-card.mobile.right {
     width: 110px;
     height: 110px;
     opacity: 0.18;

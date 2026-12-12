@@ -1,28 +1,26 @@
-import React, { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useForm, ValidationError } from "@formspree/react";
 import "./Contact.css";
 
+const FORMSPREE_FORM_ID = "xkgbjbko"; // public by design, it is part of the form's endpoint URL
+const CONFIRMATION_MS = 4000;
+
 export default function Contact() {
-  const [state, handleSubmit] = useForm("xkgbjbko"); // ← deine echte ID
-  const [showConfirmation, setShowConfirmation] = useState(false);
+  // reset is the 3rd tuple element in @formspree/react v3 (state has no reset())
+  const [state, handleSubmit, reset] = useForm(FORMSPREE_FORM_ID);
 
+  // Show the confirmation for a few seconds, then bring back an empty form.
   useEffect(() => {
-    if (state.succeeded) {
-      setShowConfirmation(true);
-      const timer = setTimeout(() => {
-        setShowConfirmation(false);
-        state.reset(); // Formularstatus zurücksetzen
-      }, 4000); // 4 Sekunden anzeigen
-
-      return () => clearTimeout(timer); // Aufräumen
-    }
-  }, [state.succeeded]);
+    if (!state.succeeded) return;
+    const timer = setTimeout(reset, CONFIRMATION_MS);
+    return () => clearTimeout(timer);
+  }, [state.succeeded, reset]);
 
   return (
     <section className="contact-section" id="contact">
       <h2 className="contact-heading">Contact Form</h2>
 
-      {showConfirmation ? (
+      {state.succeeded ? (
         <p className="contact-success">
           Message sent successfully.
         </p>

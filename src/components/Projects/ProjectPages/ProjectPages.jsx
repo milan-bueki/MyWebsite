@@ -1,16 +1,15 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import "./ProjectPages.css";
 
 const projectList = [
-    {
-  title: "QMunicate Website",
-  description:
-    "Landing page for QMunicate with modern React components, clean navigation, legal pages, and responsive frontend structure.",
-  tags: ["React", "Vite", "Frontend", "Web Design"],
-  link: "/projects/qmunicate",
-  featured: true,
-},
+  {
+    title: "QMunicate Website",
+    description:
+      "Landing page for QMunicate with modern React components, clean navigation, legal pages, and responsive frontend structure.",
+    tags: ["React", "Vite", "Frontend", "Web Design"],
+    link: "/projects/qmunicate",
+    featured: true,
+  },
   {
     title: "Personal Portfolio Website",
     description:
@@ -27,7 +26,6 @@ const projectList = [
     link: "/projects/quiz",
     featured: false,
   },
-
 ];
 
 export default function ProjectPages() {
@@ -46,8 +44,8 @@ export default function ProjectPages() {
         </div>
 
         <div className="project-pages-grid">
-          {projectList.map((project, index) => (
-            <Link to={project.link} className="project-tile" key={index}>
+          {projectList.map((project) => (
+            <Link to={project.link} className="project-tile" key={project.link}>
               <div className="project-tile-top">
                 {project.featured && (
                   <span className="project-badge">Featured</span>

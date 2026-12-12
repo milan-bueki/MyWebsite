@@ -1,4 +1,3 @@
-import React from "react";
 import "./LatestProject.css";
 
 const backgroundCode = `
@@ -31,13 +30,13 @@ export default function LatestProject() {
           objectFit: "cover",
           zIndex: 0,
         }} 
-`;
+`.repeat(10);
 
 export default function LatestProject() {
   return (
     <div className="latest-wrapper">
-      <pre className="latest-bg left">{backgroundCode.repeat(10)}</pre>
-      <pre className="latest-bg right">{backgroundCode.repeat(10)}</pre>
+      <pre className="latest-bg left">{backgroundCode}</pre>
+      <pre className="latest-bg right">{backgroundCode}</pre>
 
       <section className="latest-content">
         <h2>Latest Project</h2>

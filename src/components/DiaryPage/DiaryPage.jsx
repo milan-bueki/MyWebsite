@@ -1,62 +1,50 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "./DiaryPage.css";
-import 'katex/dist/katex.min.css';
-import { InlineMath, BlockMath } from 'react-katex';
+import "katex/dist/katex.min.css";
+import { InlineMath, BlockMath } from "react-katex";
 
+// Puzzle answers in solving order. Checked client-side on purpose: this is a game, not access control.
+const ANSWERS = ["Planck", "Enigma", "Zweiundvierzig", "Konzert"];
+
+const riddle2Img = `${import.meta.env.BASE_URL}assets/vigenere.png`;
+
+function PasswordPrompt({ title, text, answer, onUnlock, placeholder = "Lösungswort eingeben…", style }) {
+  const [value, setValue] = useState("");
+
+  const submit = () => {
+    if (value.trim().toUpperCase() === answer.toUpperCase()) {
+      onUnlock();
+    } else {
+      alert("Falsches Passwort. Versuche es erneut.");
+    }
+  };
+
+  return (
+    <div className="password-section" style={style}>
+      <h2 className="password-title">{title}</h2>
+      <p>{text}</p>
+
+      <input
+        className="password-input"
+        type="text"
+        placeholder={placeholder}
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") submit();
+        }}
+      />
+
+      <button className="password-button" onClick={submit}>
+        Weiter
+      </button>
+    </div>
+  );
+}
 
 const DiaryPage = () => {
-  const riddle2Img = `${import.meta.env.BASE_URL}assets/vigenere.png`;
-
-
-  const [password, setPassword] = useState("");
-  const [unlocked, setUnlocked] = useState(false);
-
-  const [password2, setPassword2] = useState("");
-  const [unlocked2, setUnlocked2] = useState(false);
-
-  const [password3, setPassword3] = useState("");
-  const [unlocked3, setUnlocked3] = useState(false);
-
-  const [password4, setPassword4] = useState("");
-  const [unlocked4, setUnlocked4] = useState(false);
-
-  //  Hartcodiertes Passwort
-  const correctPassword = "Planck";
-  const correctPassword2 = "Enigma";
-  const correctPassword3 = "Zweiundvierzig";
-  const correctPassword4 = "Konzert";
-
-  const handleUnlock = () => {
-    if (password.trim().toUpperCase() === correctPassword.toUpperCase()) {
-      setUnlocked(true);
-    } else {
-      alert("Falsches Passwort. Versuche es erneut.");
-    }
-  };
-
-  const handleUnlock2 = () => {
-    if (password2.trim().toUpperCase() === correctPassword2.toUpperCase()) {
-      setUnlocked2(true);
-    } else {
-      alert("Falsches Passwort. Versuche es erneut.");
-    }
-  };
-
-  const handleUnlock3 = () => {
-    if (password3.trim().toUpperCase() === correctPassword3.toUpperCase()) {
-      setUnlocked3(true);
-    } else {
-      alert("Falsches Passwort. Versuche es erneut.");
-    }
-  };
-
-    const handleUnlock4 = () => {
-    if (password4.trim().toUpperCase() === correctPassword4.toUpperCase()) {
-      setUnlocked4(true);
-    } else {
-      alert("Falsches Passwort. Versuche es erneut.");
-    }
-  };
+  // Number of riddles solved so far (0–4); each answer unlocks the next riddle.
+  const [solved, setSolved] = useState(0);
 
   return (
     <main className="diary-wrapper">
@@ -110,36 +98,17 @@ const DiaryPage = () => {
           </div>
 
           {/* Passwortschutz zu Rätsel 2 */}
-          {!unlocked && (
-            <div className="password-section">
-              <h2 className="password-title">🔐 Zugang geschützt</h2>
-              <p>
-                Gib das Lösungswort des ersten Rätsels ein, um den nächsten
-                Hinweis zu erhalten.
-              </p>
-
-              <input
-                className="password-input"
-                type="text"
-                placeholder="Lösungswort eingeben…"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    handleUnlock();
-              }
-        }}
-/>
-
-
-              <button className="password-button" onClick={handleUnlock}>
-                Weiter
-              </button>
-            </div>
+          {solved === 0 && (
+            <PasswordPrompt
+              title="🔐 Zugang geschützt"
+              text="Gib das Lösungswort des ersten Rätsels ein, um den nächsten Hinweis zu erhalten."
+              answer={ANSWERS[0]}
+              onUnlock={() => setSolved(1)}
+            />
           )}
 
           {/* Rätsel 2 */}
-          {unlocked && (
+          {solved >= 1 && (
             <>
               <div className="password-section">
                 <h2 className="password-title">🔓 Gut gemacht!</h2>
@@ -195,33 +164,18 @@ const DiaryPage = () => {
           )}
 
           {/* Passwortabfrage für Rätsel 3 */}
-          {unlocked && !unlocked2 && (
-            <div className="password-section" style={{ marginTop: "24px" }}>
-              <h2 className="password-title">🔐 Zugang geschützt — Rätsel 3</h2>
-              <p>Gib das Lösungswort des zweiten Rätsels ein, um weiterzukommen.</p>
-
-              <input
-                className="password-input"
-                type="text"
-                placeholder="Lösungswort eingeben…"
-                value={password2}
-                onChange={(e) => setPassword2(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    handleUnlock2();
-                  }
-                }}
-
-              />
-
-              <button className="password-button" onClick={handleUnlock2}>
-                Weiter
-              </button>
-            </div>
+          {solved === 1 && (
+            <PasswordPrompt
+              title="🔐 Zugang geschützt — Rätsel 3"
+              text="Gib das Lösungswort des zweiten Rätsels ein, um weiterzukommen."
+              answer={ANSWERS[1]}
+              onUnlock={() => setSolved(2)}
+              style={{ marginTop: "24px" }}
+            />
           )}
 
           {/* Rätsel 3 */}
-          {unlocked2 && (
+          {solved >= 2 && (
             <>
               <div className="password-section" style={{ marginTop: "24px" }}>
                 <h2 className="password-title">
@@ -321,33 +275,18 @@ const DiaryPage = () => {
           )}
 
           {/* Passwortabfrage für Rätsel 4 */}
-          {unlocked2 && !unlocked3 && (
-            <div className="password-section" style={{ marginTop: "24px" }}>
-              <h2 className="password-title">🔐 Zugang geschützt — Rätsel 4</h2>
-              <p>Gib das Lösungswort des dritten Rätsels ein, um weiterzugehen.</p>
-
-              <input
-                className="password-input"
-                type="text"
-                placeholder="Lösungswort eingeben…"
-                value={password3}
-                onChange={(e) => setPassword3(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    handleUnlock3();
-                  }
-                }}
-
-              />
-
-              <button className="password-button" onClick={handleUnlock3}>
-                Weiter
-              </button>
-            </div>
+          {solved === 2 && (
+            <PasswordPrompt
+              title="🔐 Zugang geschützt — Rätsel 4"
+              text="Gib das Lösungswort des dritten Rätsels ein, um weiterzugehen."
+              answer={ANSWERS[2]}
+              onUnlock={() => setSolved(3)}
+              style={{ marginTop: "24px" }}
+            />
           )}
 
 {/* Rätsel 4 (E91 Quantenoptik) */}
-{unlocked3 && (
+{solved >= 3 && (
   <>
     <div className="password-section" style={{ marginTop: "24px" }}>
       <h2 className="password-title">🔓 Gut gemacht!</h2>
@@ -474,32 +413,18 @@ HV, VH, HH, HV, VV, VH, HH, HV, VV, VH, HH, VV, HV, HH, VH, VV, HV`}</pre>
       </p>
 
       {/* Passwortabfrage nach Rätsel 4 */}
-      {unlocked3 && !unlocked4 && (
-        <div className="password-section" style={{ marginTop: "24px" }}>
-          <h2 className="password-title">🔐 Zugang geschützt — Abschluss</h2>
-          <p>Gib das Codewort aus Rätsel 4 ein, um fortzufahren.</p>
-
-          <input
-            className="password-input"
-            type="text"
-            placeholder="Codewort eingeben…"
-            value={password4}
-            onChange={(e) => setPassword4(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                handleUnlock4();
-              }
-            }}
-
-          />
-
-          <button className="password-button" onClick={handleUnlock4}>
-            Weiter
-          </button>
-        </div>
+      {solved === 3 && (
+        <PasswordPrompt
+          title="🔐 Zugang geschützt — Abschluss"
+          text="Gib das Codewort aus Rätsel 4 ein, um fortzufahren."
+          answer={ANSWERS[3]}
+          onUnlock={() => setSolved(4)}
+          placeholder="Codewort eingeben…"
+          style={{ marginTop: "24px" }}
+        />
       )}
 
-      {unlocked4 && (
+      {solved === 4 && (
         <div className="password-section" style={{ marginTop: "24px" }}>
           <h2 className="password-title">🎉 Geschafft!</h2>
           <p>
@@ -512,7 +437,7 @@ HV, VH, HH, HV, VV, VH, HH, HV, VV, VH, HH, VV, HV, HH, VH, VV, HV`}</pre>
   </>
 )}
 
-{unlocked4 && (
+{solved === 4 && (
   <div className="diary-riddle" style={{ marginTop: "32px" }}>
     <h2 className="diary-title" style={{ fontSize: "1.5rem" }}>
       Letzter Eintrag
@@ -591,8 +516,5 @@ HV, VH, HH, HV, VV, VH, HH, HV, VV, VH, HH, VV, HV, HH, VH, VV, HV`}</pre>
     </main>
   );
 };
-
-
-
 
 export default DiaryPage;

@@ -1,4 +1,3 @@
-import React from "react";
 import "./QMunicateWebsite.css";
 
 export default function QMunicateWebsite() {

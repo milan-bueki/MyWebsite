@@ -1,4 +1,3 @@
-import React from "react";
 import "./PortfolioProject.css";
 
 export default function PortfolioProject() {

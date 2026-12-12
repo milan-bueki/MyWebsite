@@ -189,15 +189,6 @@
   transform: translateY(-2px);
 }
 
-.quiz-button-secondary {
-  background: rgba(168, 85, 247, 0.16);
-  border: 1px solid rgba(168, 85, 247, 0.3);
-}
-
-.quiz-button-secondary:hover {
-  background: rgba(168, 85, 247, 0.24);
-}
-
 /* Diary / Book Button */
 .hero-diary-button {
   position: relative;

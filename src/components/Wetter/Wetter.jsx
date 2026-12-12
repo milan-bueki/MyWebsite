@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import "./Wetter.css";
 
 const embedUrl = "https://jan-arn.github.io/nimbus/models";
