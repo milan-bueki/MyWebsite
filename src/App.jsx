@@ -13,6 +13,7 @@ import PortfolioProject from "./components/Projects/ProjectDetails/PortfolioProj
 import Quiz from "./components/Projects/ProjectDetails/Quiz/Quiz";
 import QMunicateWebsite from "./components/Projects/ProjectDetails/QMunicateWebsite/QMunicateWebsite.jsx";
 import Wetter from "./components/Wetter/Wetter";
+import Birthday from "./components/Birthday/Birthday";
 
 const styles = {
   page: {
@@ -111,6 +112,9 @@ function App() {
               </>
             }
           />
+
+          {/* Hidden page: reachable by URL only, not linked in the navigation */}
+          <Route path="/happy-birthday-KayKay" element={<Birthday />} />
         </Routes>
       </div>
     </Router>

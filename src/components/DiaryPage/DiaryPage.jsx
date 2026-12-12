@@ -5,7 +5,6 @@ import { InlineMath, BlockMath } from 'react-katex';
 
 
 const DiaryPage = () => {
-  const stegoUrl = `${import.meta.env.BASE_URL}assets/stegaongrphypicture.png`;
   const riddle2Img = `${import.meta.env.BASE_URL}assets/vigenere.png`;
 
 
@@ -61,6 +60,12 @@ const DiaryPage = () => {
 
   return (
     <main className="diary-wrapper">
+      {/* Loaded only here so other routes (e.g. the birthday page, opened from China) never hit Google */}
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Nothing+You+Could+Do&display=swap"
+        precedence="default"
+      />
       <section className="diary-page">
         <header className="diary-header">
           <div className="diary-date">12. November 1942</div>
