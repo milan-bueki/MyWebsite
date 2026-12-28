@@ -26,8 +26,8 @@ const CONFETTI = Array.from({ length: 36 }, (_, i) => {
 
 const TEXT = {
   en: {
-    pageTitle: "Happy Birthday, KayKay!",
-    title: "Happy 29th Birthday, KayKay!",
+    pageTitle: "Happy Birthday, KaiKai!",
+    title: "Happy 29th Birthday, KaiKai!",
     sub: "A little surprise from far away.",
     openSurprise: "Open your surprise",
     pizzaHeading: "Who needs a birthday cake when there’s pizza?",
@@ -38,7 +38,7 @@ const TEXT = {
     openCard: "Open your card",
     card: [
       "I’m really glad our paths crossed, and I hope this new chapter brings you lots of happiness, wonderful moments and new adventures. And of course, lots of delicious food that you can enjoy together with me. 😉",
-      "May your year be filled with delicious pizza, plenty of time with Gomi, many more Pokémon crafts and beautiful landscapes.",
+      "May your year be filled with delicious pizza, plenty of time with Gomi, many more Pokémon crafts and lots of fish on the end of your line.",
       "I hope this little surprise puts a smile on your face.",
     ],
     enjoy: "Enjoy your special day!",
@@ -50,8 +50,8 @@ const TEXT = {
     ballHidden: "Something round is hiding in the snow",
   },
   zh: {
-    pageTitle: "KayKay，生日快乐！",
-    title: "KayKay，29\u2060岁生日快乐！", // word joiner keeps "29岁" on one line
+    pageTitle: "开开，生日快乐！",
+    title: "开开，29\u2060岁生日快乐！", // word joiner keeps "29岁" on one line
     sub: "来自远方的一份小惊喜。",
     openSurprise: "打开这份小惊喜",
     pizzaHeading: "有了披萨，谁还需要生日蛋糕呢？",
@@ -62,7 +62,7 @@ const TEXT = {
     openCard: "打开贺卡",
     card: [
       "真的很开心能认识你。希望新的一岁能带给你满满的幸福、美好的时光和新的冒险。当然，还有很多可以和我一起享用的美食。😉",
-      "愿你在新的一岁里，吃到更多美味的披萨，有更多时间陪伴Gomi，制作更多宝可梦手工，还能欣赏美丽的风景。",
+      "愿你在新的一岁里，吃到更多美味的披萨，有更多时间陪伴Gomi，制作更多宝可梦手工，还能钓到好多好多鱼。",
       "希望这个小惊喜能让你开心一笑。",
     ],
     enjoy: "祝你度过美好的一天！",
@@ -124,7 +124,7 @@ export default function Birthday() {
 
   return (
     <div className="bday" lang={lang === "zh" ? "zh-CN" : "en"}>
-      <title>{lang ? t.pageTitle : "Happy Birthday, KayKay! · 生日快乐！"}</title>
+      <title>{lang ? t.pageTitle : "Happy Birthday, KaiKai! · 生日快乐！"}</title>
       <meta name="robots" content="noindex, nofollow" />
 
       <WinterBackground />

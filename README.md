@@ -55,7 +55,7 @@ the birthday page shares the global stylesheet.
 | `/projects/qmunicate`    | Project: QMunicate website                     |
 | `/diary`                 | Quiz/riddle page (lazy-loaded, includes KaTeX) |
 | `/wetter`                | Embedded external weather page                 |
-| `/happy-birthday-KayKay` | Hidden birthday page (see below)               |
+| `/happy-birthday-KaiKai` | Hidden birthday page (see below)               |
 
 ### SPA fallback (important)
 
@@ -73,7 +73,7 @@ location / {
 
 ### Birthday page
 
-`/happy-birthday-KayKay` (`src/components/Birthday/`) is not linked anywhere
+`/happy-birthday-KaiKai` (`src/components/Birthday/`) is not linked anywhere
 and marked `noindex, nofollow`. It uses only local SVG/CSS/JS: no web fonts,
 CDNs or external requests, so it works from China. Keep it that way.
 

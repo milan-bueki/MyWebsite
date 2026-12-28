@@ -65,7 +65,7 @@ function App() {
 
         {/* Hidden page: reachable by URL only, not linked in the navigation */}
         <Route
-          path="/happy-birthday-KayKay"
+          path="/happy-birthday-KaiKai"
           element={
             <div style={legacyPageStyle}>
               <Birthday />
